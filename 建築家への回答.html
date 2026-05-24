@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相馬邸リノベーション 建築家チェックリスト回答</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #2c2c2c;
+      background: #f5f3ef;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .doc-header {
+      background: #2c2c2c;
+      color: #fff;
+      padding: 28px 36px;
+      border-radius: 6px;
+      margin-bottom: 32px;
+    }
+    .doc-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .doc-header .meta {
+      font-size: 12px;
+      color: #aaa;
+      display: flex;
+      gap: 24px;
+    }
+
+    /* 優先度Aバッジ */
+    .badge-a {
+      display: inline-block;
+      background: #c0392b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.03em;
+    }
+
+    /* セクション */
+    .section {
+      background: #fff;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+
+    .section-header {
+      background: #3d3530;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-num {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.15);
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .section-body {
+      padding: 20px 24px;
+    }
+
+    /* サブセクション */
+    .subsection {
+      margin-bottom: 20px;
+    }
+    .subsection:last-child { margin-bottom: 0; }
+
+    .subsection-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-left: 3px solid #c8b99a;
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* リスト */
+    ul.item-list {
+      list-style: none;
+      padding: 0;
+    }
+    ul.item-list li {
+      padding: 4px 0 4px 16px;
+      position: relative;
+      border-bottom: 1px solid #f0ece6;
+    }
+    ul.item-list li:last-child { border-bottom: none; }
+    ul.item-list li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: #c8b99a;
+    }
+
+    /* テーブル */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #f0ece6;
+      color: #5a4e44;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 2px solid #ddd6cc;
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee9e3;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #faf8f5; }
+
+    /* 注記 */
+    .notes {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #888;
+      background: #faf8f5;
+      border-left: 3px solid #ddd6cc;
+      padding: 8px 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    .notes p { margin-bottom: 3px; }
+    .notes p:last-child { margin-bottom: 0; }
+
+    /* 優先度Aボックス（補足セクション） */
+    .priority-list {
+      display: grid;
+      gap: 12px;
+    }
+    .priority-item {
+      background: #fff5f4;
+      border-left: 4px solid #c0392b;
+      padding: 12px 16px;
+      border-radius: 0 4px 4px 0;
+    }
+    .priority-item .p-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #c0392b;
+    }
+    .priority-item p {
+      font-size: 13px;
+      color: #444;
+    }
+
+    /* テキスト段落 */
+    .text-block p {
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #555;
+    }
+    .text-block p:last-child { margin-bottom: 0; }
+
+    /* フロアラベル */
+    .floor-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e8e0d5;
+      color: #5a4e44;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .floor-group { margin-bottom: 20px; }
+    .floor-group:last-child { margin-bottom: 0; }
+
+    .room-block {
+      margin-bottom: 14px;
+      padding-left: 14px;
+      border-left: 2px solid #e8e0d5;
+    }
+    .room-block:last-child { margin-bottom: 0; }
+    .room-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7a6b5e;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ヘッダー -->
+  <div class="doc-header">
+    <h1>相馬邸リノベーション 建築家チェックリスト回答</h1>
+    <div class="meta">
+      <span>作成日：2026-05-24</span>
+      <span>担当建築家：吉村さん</span>
+    </div>
+  </div>
+
+  <!-- 1. 既存建物図面 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">既存建物図面・各種資料コピー</span>
+    </div>
+    <div class="section-body">
+      <div class="text-block">
+        <p>業者への提出状況は別途確認・持参します。</p>
+        <p>次回打ち合わせ時にお渡しできるよう手配します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 間取り -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">間取りご希望の補足・追加</span>
+    </div>
+    <div class="section-body">
+
+      <div class="floor-group">
+        <div class="floor-label">1F</div>
+
+        <div class="room-block">
+          <div class="room-name">キッチン・ダイニング</div>
+          <ul class="item-list">
+            <li>既存エリアを活かしつつカウンター拡張</li>
+            <li>みんなで集まって料理・食事する使い方が主。ラフに固まれる雰囲気を重視</li>
+            <li>収納は多めに（調味料・鍋・食器・ツール類が多い）</li>
+            <li>調理動線：パントリー → シンク → 作業台 → コンロの順が理想</li>
+            <li>リビング縁側とデッキで繋げる案（吉村さん提案）に賛成</li>
+          </ul>
+        </div>
+
+        <div class="room-block">
+          <div class="room-name">リビング：和室8帖＋6帖 合体 約14帖</div>
+          <ul class="item-list">
+            <li>南側縁側と一体化、大きな木枠窓（腰高〜天井）</li>
+            <li>年末など10名超が集まる際の食事・団らんスペースを兼ねる</li>
+            <li>来客が迷わず座れる設計（どこでも座れる）</li>
+            <li>縁側にラウンジチェアスペース、PH 1/2 ペンダント吊り下げ</li>
+            <li>大窓を開けても虫が入らないよう網戸・気密を設計段階から組み込む <span class="badge-a">★A</span></li>
+          </ul>
+        </div>
+
+        <div class="room-block">
+          <div class="room-name">土間・収納：和室5帖 転用</div>
+          <ul class="item-list">
+            <li>靴・アウター・カバン・アウトドア用品の収納（帰宅後ゾーン）<span class="badge-a">★A</span></li>
+            <li>壁面プロジェクター投影用にフラットな白壁を1面確保</li>
+            <li>多目的利用を前提とした設計（用途を固定しない）</li>
+            <li>庭との連続性を持たせたいが、虫対策との兼ね合いは要検討</li>
+          </ul>
+        </div>
+
+        <div class="room-block">
+          <div class="room-name">浴室・洗面所・脱衣所・トイレ</div>
+          <ul class="item-list">
+            <li>位置変更なし</li>
+            <li>脱衣所：下着・洗濯済み衣類の収納スペース必須 <span class="badge-a">★A</span></li>
+            <li>脱衣所と洗面所は将来的に区切れる設計 <span class="badge-a">★A</span></li>
+            <li>洗面所：2人朝使用のため広めに。鏡裏収納（ミラーキャビネット）希望</li>
+            <li>洗濯機そばに畳み作業台＋収納（洗濯物をリビングへ運ばない動線）</li>
+            <li>トイレ：小便器撤去、1室に統合。低め位置に収納棚あると便利</li>
+            <li>水回り全体の温熱が現在の家で最大の不満 → 空調が届く設計必須 <span class="badge-a">★A</span></li>
+            <li>浴室に乾燥暖房設備 <span class="badge-a">★A</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="floor-group">
+        <div class="floor-label">2F</div>
+        <table>
+          <thead>
+            <tr><th>部屋</th><th>用途</th><th>備考</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>洋室①</td><td>寝室</td><td>最低限。ベッド＋照明</td></tr>
+            <tr><td>洋室②</td><td>宿泊部屋</td><td>将来的に子供部屋</td></tr>
+            <tr><td>和室6帖</td><td>仕事・趣味部屋</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection" style="margin-top:20px;">
+        <div class="subsection-title">全体方針</div>
+        <ul class="item-list">
+          <li>「●●にしか使えないスペース」は作らない。用途を変えられる余白を残す</li>
+          <li>来客・子育て・趣味と生活スタイルが変わっても対応できる柔軟な設計</li>
+          <li>10人以上が輪になって過ごせるリビング・ダイニングを確保 <span class="badge-a">★A</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. 持ち込み家具 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">持ち込み家具・備品リスト</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr><th>品目</th><th>状況</th><th>寸法・備考</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ダイニングテーブル</td><td>新規購入予定</td><td>フリッツハンセン スーパー円テーブル（作業台兼用で拡張利用想定）</td></tr>
+          <tr><td>ダイニングチェア</td><td>持ち込み</td><td>4脚（＋重ねられるスツールで計10人分）</td></tr>
+          <tr><td>洗面所の椅子</td><td>新規購入予定</td><td>シューメーカーチェア</td></tr>
+          <tr><td>食洗機</td><td>新規購入予定</td><td>60cm フロントオープン（機種未定）</td></tr>
+          <tr><td>ソファ</td><td>検討中</td><td>段差を座る場所とする案 or デイベット案</td></tr>
+          <tr><td>アルテック スツール60</td><td>持ち込み</td><td>ヴィンテージ。飾るように置きたい</td></tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <p>※ソファは段差設計の方針が固まってから決定。</p>
+        <p>※ダイニングテーブルの正確な寸法は購入後に確認。</p>
+        <p>※食洗機は指定やおすすめのものがあれば従います。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 弱電設備 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">弱電設備（コンセント・専用回路）</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">専用回路（必須）</div>
+        <table>
+          <thead>
+            <tr><th>機器</th><th>場所</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>食洗機 60cm</td><td>キッチン</td></tr>
+            <tr><td>エアコン</td><td>リビング14帖</td></tr>
+            <tr><td>エアコン</td><td>キッチン・ダイニング</td></tr>
+            <tr><td>エアコン</td><td>寝室（2F洋室①）</td></tr>
+            <tr><td>エアコン</td><td>仕事・趣味部屋（2F和室6帖）</td></tr>
+            <tr><td>エアコン</td><td>宿泊部屋（2F洋室②）</td></tr>
+            <tr><td>ガスコンロ</td><td>キッチン（IHなし・ガス配管）</td></tr>
+          </tbody>
+        </table>
+        <div class="notes">
+          <p>※洗面所・トイレ・脱衣所への空調計画 <span class="badge-a">★A</span>。全館空調 or ルームエアコン、設計段階でご提案をお願いしたい。</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">TV・ネット</div>
+        <ul class="item-list">
+          <li>TV端子：ダイニング・リビングに設置（位置は図面打ち合わせで決定）</li>
+          <li>インターネット：全室WiFi対応（有線LAN不要）</li>
+          <li>EV・電動自転車充電：不要</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. こだわり寸法 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">こだわり寸法（高さ・幅等）</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr><th>箇所</th><th>寸法・要件</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>キッチンカウンター高さ <span class="badge-a">★A</span></td>
+            <td>90cm。夫175cm・妻150cm。腰痛対策で高め基準。</td>
+          </tr>
+          <tr>
+            <td>キッチンシンク幅</td>
+            <td>2人並んで使えるサイズ</td>
+          </tr>
+          <tr>
+            <td>窓（リビング）<span class="badge-a">★A</span></td>
+            <td>木枠、透明ガラス（腰高〜天井まで）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. 仕上げ材・建材 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">仕上げ材・建材</span>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <div class="subsection-title">デザイン方針 <span class="badge-a">★A</span></div>
+        <div class="text-block">
+          <p><strong>「古民家の骨格 × 北欧ミッドセンチュリー」</strong></p>
+          <p>梁・縁側・障子などの和の骨格を活かしながら、アアルト等のミッドセンチュリー家具と調和する自然素材・温かみのあるトーン。20年後も古びないタイムレスな設計を重視。</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">床材</div>
+        <table>
+          <thead><tr><th>エリア</th><th>素材</th></tr></thead>
+          <tbody>
+            <tr><td>リビング・ダイニング</td><td>オイル仕上げ無垢フローリング（ナチュラル〜ミディアムブラウン、樹種はサンプルで決定）</td></tr>
+            <tr><td>キッチン</td><td>無垢フローリング or タイル（水回り対策）</td></tr>
+            <tr><td>土間（和室5帖転用）</td><td>モルタル or コンクリート仕上げ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">壁</div>
+        <table>
+          <thead><tr><th>エリア</th><th>素材</th></tr></thead>
+          <tbody>
+            <tr><td>リビング・居室</td><td>白系漆喰 or AEP塗装</td></tr>
+            <tr><td>アクセント部分</td><td>木板張り（一面、梁・柱と素材を合わせる）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">天井・建具・外観</div>
+        <ul class="item-list">
+          <li>天井：既存活用。梁が出ている場合は「梁見せ」を相談（C優先）</li>
+          <li>建具：ハイドア希望（壁と一体化）。障子・ふすまは可能なら残したい（費用次第）</li>
+          <li>外観：木×レンガ、白×黒×茶のコントラスト（玄関前・室内から見えるエリア優先）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 照明器具 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">照明器具</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr><th>場所</th><th>照明</th><th>状況</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ダイニング</td><td>VL45</td><td>購入済み</td></tr>
+          <tr><td>縁側</td><td>PH 1/2 ペンダント</td><td>新規購入予定</td></tr>
+          <tr><td>玄関</td><td>PAPER SHADE OBLONG</td><td>新規購入予定</td></tr>
+          <tr><td>トイレ</td><td>既存ペンダントライト</td><td>流用</td></tr>
+          <tr><td>リビング14帖</td><td>未定</td><td>メイン＋補助照明の複数設置希望（予算抑えめ）</td></tr>
+          <tr><td>セカンドリビング</td><td>未定</td><td>あれば新規（低優先）</td></tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <p>※スイッチ要望：特段のこだわりなし。打ち合わせでご提案をお願いしたい。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 建具 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">建具（鍵・ガラス種類）</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr><th>項目</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>窓ガラス</td><td>特段の要望なし</td></tr>
+          <tr><td>室内建具の鍵</td><td>不要</td></tr>
+          <tr><td>既存障子・ふすま</td><td>可能なら残したい。張替費用が高額なら撤去も検討</td></tr>
+          <tr><td>玄関・外部建具</td><td>特段の要望なし</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 9. 給排水衛生 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <span class="section-title">給排水衛生（既存利用／新設区分）</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr><th>設備</th><th>位置変更</th><th>リフォーム内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>キッチン</td><td>なし</td><td>あり（カウンター拡張・食洗機設置）</td></tr>
+          <tr><td>浴室</td><td>なし</td><td>あり</td></tr>
+          <tr><td>洗面所</td><td>なし</td><td>あり（広め・ミラーキャビネット）</td></tr>
+          <tr><td>トイレ</td><td>なし（統合）</td><td>あり（小便器撤去、1室に統合）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 補足：優先度A -->
+  <div class="section">
+    <div class="section-header" style="background:#8b3a2e;">
+      <span class="section-num">補足</span>
+      <span class="section-title">設計上ぜひ意識していただきたい点（優先度A）</span>
+    </div>
+    <div class="section-body">
+      <div class="priority-list">
+        <div class="priority-item">
+          <div class="p-title">1. 高断熱施工（全体）</div>
+          <p>夏の熱こもりが現在の家の最大のストレス。壁・床・天井すべての断熱を最優先に。</p>
+        </div>
+        <div class="priority-item">
+          <div class="p-title">2. 水回りへの空調計画</div>
+          <p>洗面所・脱衣所・トイレが現在の家で夏暑く冬寒い。「水回りはエアコン不要」にしないよう、空調が届く設計を必ずお願いしたい。</p>
+        </div>
+        <div class="priority-item">
+          <div class="p-title">3. 外との繋がり＋虫対策の両立</div>
+          <p>大窓・縁側・土間の開放性は最重要だが、虫が入らない設計も同様に必須。網戸・気密は設計段階から組み込んでほしい。</p>
+        </div>
+        <div class="priority-item">
+          <div class="p-title">4. 収納設計の方針</div>
+          <p>浅い・見える・引き出し式収納を全室に。奥行きの深い収納は「何があるか忘れる・使われない」ため避ける。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
